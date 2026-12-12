@@ -695,6 +695,166 @@ a.rc:hover .rc-n,a.rc:hover .rc-d,a.rc:hover .rc-tag,a.rc:focus-visible .rc-n,a.
   .outro-cols{grid-template-columns:1fr;grid-template-areas:"a" "b" "me";gap:22px}
   .links .lk{width:min(100%,340px);font-size:1.05rem}
 }
+
+/* =================== polish: round 3 =================== */
+/* hero roles: the serif italic used for "Technologies." */
+.roles b{font-family:"Instr",serif;font-style:italic;font-weight:400;font-stretch:100%;text-transform:none;letter-spacing:0;line-height:.95;color:var(--acc);font-size:clamp(1.05rem,4.9vw,1.45rem)}
+@media (min-aspect-ratio:1/1) and (min-width:700px){.roles b{font-size:clamp(1.7rem,min(2.9vw,calc(var(--v)*5.6)),2.8rem)}}
+
+/* chapter 1: six cards on one even grid, one style, staggered entrance */
+.js .scene .meds>.med{transform:translate3d(0,26px,0) scale(.96);opacity:0;transition:opacity .6s ease,transform .9s var(--e)}
+.js .scene.on .meds>.med{transform:none;opacity:1}
+.js .scene.on .meds>.med:nth-child(1){transition-delay:.05s}.js .scene.on .meds>.med:nth-child(2){transition-delay:.12s}.js .scene.on .meds>.med:nth-child(3){transition-delay:.19s}
+.js .scene.on .meds>.med:nth-child(4){transition-delay:.26s}.js .scene.on .meds>.med:nth-child(5){transition-delay:.33s}.js .scene.on .meds>.med:nth-child(6){transition-delay:.4s}
+.med-f,.med-b{border-radius:18px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) ,rgba(6,22,17,.66);box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.med-f{padding:16px 16px 14px;justify-content:flex-start}
+.med-f::before{content:"";display:block;width:26px;height:3px;border-radius:2px;background:var(--acc);margin-bottom:.6em}
+.med-b .mol .bond{stroke:rgba(243,238,229,.85)}
+.med-b .mol .atom{fill:var(--acc)}
+.js .med-b .mol{left:14%;top:14%;width:72%;height:72%}
+.med:hover .med-f,.med:hover .med-b,.med:focus-visible .med-f,.med:focus-visible .med-b{border-color:var(--acc)}
+.med:focus-visible{outline:none}
+
+/* chapter 4: a real phone */
+.phone{position:relative;border-radius:40px;border:9px solid #111113;background:#0b141a;box-shadow:0 0 0 1.5px #3b3b40,0 0 0 3px #050506,0 40px 90px rgba(0,0,0,.65)}
+.phone::after{content:"";position:absolute;left:50%;bottom:6px;width:34%;height:4px;border-radius:3px;background:rgba(255,255,255,.55);transform:translateX(-50%);z-index:3}
+.ph-status{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;padding:11px 20px 5px 26px;background:#202c33;color:#fff;font:600 .74rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ph-island{position:absolute;left:50%;top:7px;width:31%;height:21px;border-radius:12px;background:#000;transform:translateX(-50%)}
+.ph-icons{display:flex;align-items:center;gap:5px}
+.ph-icons svg{height:10px;width:auto;fill:#fff}
+.ph-icons svg:nth-child(2) path{fill:#fff}
+.wa-top{padding-top:6px}
+.wa-av{background:#0e1630;object-fit:cover}
+.wa-tick{display:inline-block;width:13px;height:13px;fill:#25d366;vertical-align:-2px;margin-left:2px}
+.wa-bar{padding-bottom:16px}
+.js .scene .phone.c-a{top:0;bottom:1%;left:0;right:auto;width:auto;aspect-ratio:9/18.5;max-width:62%;--r:0deg}
+@media (min-aspect-ratio:1/1) and (min-width:700px){
+  .js .scene .phone.c-a{top:2%;bottom:2%;max-width:42%}
+  .js .scene .flow.c-e{top:5%;left:auto;right:0;width:52%}
+  .js .scene .wfb.c-c{left:auto;right:0;bottom:5%;width:52%;--r:1deg}
+}
+@media (max-aspect-ratio:1/1){.phone{border-width:7px;border-radius:32px}.ph-status{padding:9px 16px 4px 20px;font-size:.66rem}.ph-island{height:17px;top:6px}}
+
+/* chapter 5: poster sits neatly in the corner; chip on top */
+.js .scene[data-world=csc] .photo.c-c{left:auto;right:1%;bottom:1%;width:17%;--r:3deg}
+.js .scene[data-world=csc] .chip.c-b{left:2%;right:auto;top:2%;bottom:auto;--r:-2deg}
+@media (min-aspect-ratio:1/1) and (min-width:700px){.js .scene[data-world=csc] .photo.c-c{width:15%;bottom:3%;right:1.5%}}
+@media (max-aspect-ratio:1/1) and (min-width:600px){.js .scene[data-world=csc] .photo.c-c{width:22%}}
+
+/* contact: centred, equal rounded cards */
+.ft{text-align:center;align-items:stretch}
+@media (min-width:980px){.ft{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ft-col,.ft-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(26px,3vw,38px) clamp(20px,2.4vw,32px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ft-mid,.ft-mid[class]{border:1px solid var(--line);padding:clamp(26px,3vw,38px) clamp(20px,2.4vw,32px)}
+.ft-p{margin-left:auto;margin-right:auto}
+.ft-soc{justify-content:center}
+.ft-offers{width:100%;text-align:center}
+.ft-offers li{display:block;padding-top:12px}
+.ft-offers small{display:block;padding:0;margin-bottom:.35em}
+.ft-offers b,.ft-offers span{display:block}
+.ft-mono{white-space:normal;letter-spacing:.24em}
+.ft-card{justify-content:center;color:var(--ink);text-decoration:none}
+.outro-cols .links,.outro-cols .links:first-child,.outro-cols .links:last-child{align-items:center;text-align:center}
+.links .lk{width:min(100%,340px);justify-content:flex-start}
+/* touch screens: no scroll-linked drift and no live blur while scrolling, so nothing shakes */
+@media (hover:none),(pointer:coarse){
+  .js .scene .cards>*{transform:rotate(var(--r,0deg));will-change:auto}
+  .js .scene .meds>.med{transform:none}
+  .js .scene .num,.js .scene.flip .num{transform:none}
+  .outro-me{transform:none}
+  .js .scene .card.glass,.med-f,.med-b,.chip,.bf-tag,.bf-snd,.links .lk{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .js .scene .card.glass{background:rgba(16,15,14,.9)}
+  html{scroll-behavior:auto}
+}
+/* find me + work together: one line of four pills, photo below */
+.outro-cols,.outro-cols[class]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "me";justify-content:center;justify-items:center;gap:26px;padding-top:clamp(30px,4vw,50px);align-items:start}
+.outro-cols .links,.outro-cols .links:first-child,.outro-cols .links:last-child{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:10px 12px;align-items:stretch;text-align:center}
+.outro-cols .links-h{grid-column:1/-1;margin:0 0 4px}
+.links .lk,.links .lk[class]{width:auto;margin:0;white-space:nowrap;font-size:clamp(.88rem,1.2vw,1.02rem);padding:8px 18px 8px 8px;gap:12px}
+.links .lk img{width:40px;height:40px}
+.outro-me{grid-area:me;justify-self:center}
+@media (min-width:1180px){
+  .outro-cols,.outro-cols[class]{grid-template-columns:auto auto;grid-template-areas:"a b" "me me";column-gap:clamp(28px,3vw,56px)}
+}
+@media (min-width:1180px) and (min-aspect-ratio:1/1){.outro-me{height:min(calc(var(--v)*52),480px);margin-top:0}}
+@media (max-width:560px){
+  .outro-cols .links,.outro-cols .links:first-child,.outro-cols .links:last-child{grid-template-columns:minmax(0,1fr);width:min(100%,340px)}
+  .links .lk,.links .lk[class]{white-space:normal}
+}
+.ft,.ft[class]{width:100%;max-width:1240px;box-sizing:border-box}
+.ft-soc{flex-wrap:nowrap;gap:10px}
+.ft-soc a{width:48px;height:48px}
+.ft-col,.ft-card{justify-content:flex-start}
+.ft-card{justify-content:center}
+/* portrait screens (phones, tablets): calmer, non-overlapping chapter 4 & 5 */
+@media (max-aspect-ratio:1/1){
+  .js .scene[data-world=csc] .photo.c-c{display:none}
+  .js .scene[data-world=csc] .chip.c-b{top:0;left:0}
+  .js .scene .phone.c-a{max-width:46%}
+  .js .scene .flow.c-e{left:auto;right:0;top:2%;width:50%}
+  .js .scene .wfb.c-c{left:auto;right:0;bottom:2%;width:50%;--r:0deg}
+  .med-f{padding:10px 11px}
+}
+@media (max-aspect-ratio:1/1) and (max-width:599px){
+  .js .scene .wfb.c-c{display:none}
+  .js .scene .flow.c-e{top:4%}
+  .flow span{display:none}
+}
 .res-all{display:flex;justify-content:center;margin:clamp(28px,4vw,44px) 0 0}
 .res-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--acc);color:#111;font-weight:750;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .res-btn:hover,.res-btn:focus-visible{transform:translateY(-3px)}
+/* R/07: a landscape film gets a landscape frame */
+.rc.rc-land{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto}
+.rc-land .rc-v{grid-column:1;grid-row:1;aspect-ratio:16/9;margin-bottom:16px;border-radius:14px}
+.rc-land .rc-n,.rc-land b,.rc-land .rc-d,.rc-land .rc-tag{grid-column:1;grid-row:auto}
+@media (min-width:768px){
+  .rc.rc-land{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr auto auto;column-gap:clamp(20px,3vw,40px)}
+  .rc-land .rc-v{grid-column:2;grid-row:1/-1;margin:0}
+}
+
+/* =================== phones + tablets upright: chapters as stacked sections =================== */
+html.stk .scene[data-world=found]{--acc:#43e0a0;--wash:#073226}
+html.stk .scene[data-world=shield]{--acc:#ff5a36;--wash:#3d0d08}
+html.stk .scene[data-world=lit]{--acc:#45d9d2;--wash:#05302f}
+html.stk .scene[data-world=ai]{--acc:#5b9bff;--wash:#07183f}
+html.stk .scene[data-world=csc]{--acc:#ffa22e;--wash:#3a1f04}
+html.js.stk .film,html.js.stk .film[style]{height:auto!important}
+html.js.stk .film .sticky{position:relative;top:auto;height:auto!important;overflow:visible}
+html.js.stk .scene{position:relative;inset:auto;display:block;opacity:1!important;visibility:visible;pointer-events:auto;transform:none!important;padding:clamp(64px,11vw,110px) var(--pad) clamp(56px,9vw,90px);border-top:0;background:radial-gradient(120% 70% at 50% 0%,var(--wash),transparent 70%);text-align:center}
+html.js.stk .scene+.scene{border-top:1px solid var(--line)}
+html.js.stk .scene .num,html.js.stk .rail,html.js.stk .touch-hint,html.js.stk .scene .tap{display:none}
+html.js.stk .scene .copy{max-width:640px;margin:0 auto}
+html.js.stk .scene .copy>*+*{margin-top:clamp(.9rem,2.4vw,1.3rem)}
+html.js.stk .scene .copy .label{display:block}
+html.js.stk .scene .stats{justify-content:center}
+html.js.stk .scene .go{justify-content:center}
+html.js.stk .scene .body{margin-left:auto;margin-right:auto}
+/* card area: a centred, evenly spaced column */
+html.js.stk .scene .cards{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-width:640px;margin:clamp(30px,5vw,48px) auto 0;min-height:0;text-align:left}
+html.js.stk .scene .cards>*{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;max-width:100%!important;transform:none!important;will-change:auto;display:block}
+html.js.stk .scene .cards>.chip{width:auto!important;display:inline-block}
+/* 01: six flip cards, all visible, equal squares */
+html.js.stk .scene .meds{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px}
+html.js.stk .med,html.js.stk .med:nth-child(n+5){display:block;position:relative;aspect-ratio:1/1;transform:none!important;opacity:1}
+@media (min-width:600px){html.js.stk .scene .meds{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+html.stk .med-f b{font-size:clamp(1.05rem,4.6vw,1.6rem)}
+/* 02 + 03 */
+html.js.stk .scene .logo-card{max-width:420px!important}
+html.js.stk .scene .chip.c-d{display:inline-block}
+html.js.stk .scene .apps{display:flex;justify-content:center;flex-wrap:wrap;width:auto!important}
+html.js.stk .scene .shot.c-c,html.js.stk .scene .logo-card.c-c{display:block}
+/* 04: the phone, full size, with the steps beside or below it */
+html.js.stk .scene[data-world=ai] .cards{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+html.js.stk .scene .phone.c-a{width:min(100%,340px)!important;height:auto;aspect-ratio:9/18.5;min-height:0;max-width:340px!important}
+html.js.stk .scene .flow.c-e{width:min(100%,420px)!important;text-align:left}
+html.js.stk .scene .flow span{display:block}
+html.js.stk .scene .wfb.c-c,html.js.stk .scene .wfb .wf{display:block}
+html.js.stk .wa-bar{display:flex}
+@media (min-width:700px){
+  html.js.stk .scene[data-world=ai] .cards{grid-template-columns:340px minmax(0,1fr);align-items:center;column-gap:28px;max-width:720px}
+  html.js.stk .scene[data-world=ai] .wfb.c-c{grid-column:1/-1}
+}
+/* 05: map, then the poster and the badge */
+html.js.stk .scene[data-world=csc] .photo.c-c{display:block;width:min(70%,280px)!important;--r:0deg}
+html.js.stk .scene[data-world=csc] .chip.c-b{display:inline-block;order:-1}
+.roles li,.roles li:first-child{text-align:center}.roles li:first-child{padding-left:6px}

@@ -20,7 +20,9 @@
 <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 <link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/effects/effects.css">
+<link rel="stylesheet" href="/playbooks/playbook.css">
 <script src="/effects/effects.js" defer></script>
+<script src="/effects/film.js" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" width="0" height="0">
@@ -40,6 +42,10 @@
   <p class="tag">Free · from the LIT studio</p>
   <h1>10 effects that make a website feel <em>premium.</em></h1>
   <p class="lead">Play with each effect right here. When you like one, copy its prompt and paste it into Claude, Cursor, Lovable, Bolt or v0.</p>
+  <figure class="pb-film land">
+    <video class="pb-reel" poster="/assets/vid/brand.webp" muted loop playsinline autoplay preload="auto" aria-label="Logic Intelligence Technologies brand film"><source src="/assets/vid/brand-720.mp4" type="video/mp4" media="(max-width: 900px)"><source src="/assets/vid/brand-1080.mp4" type="video/mp4"></video>
+    <button class="pb-snd" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Sound on</span></button>
+  </figure>
   <label class="brandbox">
     <span>Your brand name</span>
     <input id="brand" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. Kovai Coffee House">
@@ -284,5 +290,6 @@ Quality: 60 fps, readable link text over any colour (soft text shadow), works wi
   <p class="small">Founder &amp; CEO, Logic Intelligence Technologies · CTO, Coimbatore Startup Community · Coimbatore, India</p>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="pb-mini" type="button" aria-pressed="true" hidden><i aria-hidden="true"></i><span>Sound off</span></button>
 </body>
 </html>

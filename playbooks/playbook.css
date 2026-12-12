@@ -130,3 +130,8 @@
 .lib-hero h1{margin-left:auto;margin-right:auto}
 .lib-hero .lead{margin-left:auto;margin-right:auto}
 .lib-hero h1 em{font-family:"Instr",serif;font-weight:400;font-style:italic;color:var(--y)}
+.pb-by{margin-top:clamp(40px,6vw,64px);text-align:center;color:var(--mute);font-size:14px;letter-spacing:.02em}
+/* landscape film (library + effects pages) */
+.pb-film.land{max-width:980px;width:100%;margin:clamp(26px,4vw,44px) auto 0;transform:none;justify-self:center}
+.pb-film.land .pb-reel{aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:clamp(14px,2vw,22px)}
+.pb-film.land .pb-snd{bottom:16px}
