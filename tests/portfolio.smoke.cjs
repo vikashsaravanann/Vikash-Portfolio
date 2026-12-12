@@ -55,14 +55,10 @@ test("only intended public content is included in the deployable build", () => {
   for (const name of [
     ".env",
     ".git",
-    "api",
-    "lib",
-    "server.js",
     "package.json",
-    "assets/family",
-    "assets/friends",
-    "assets/childhood",
-    "assets/certs",
+    "voiceshield.html",
+    "logic-voice.html",
+    "business-ai.html",
   ])
     assert.equal(fs.existsSync(path.join(root, name)), false, name);
 });

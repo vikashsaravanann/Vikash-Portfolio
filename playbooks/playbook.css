@@ -1,10 +1,18 @@
 /* Playbooks: long-form guides in the same design as the effects page. */
 .pb-hero{display:grid;gap:clamp(24px,4vw,48px);align-items:end}
-@media(min-width:900px){.pb-hero{grid-template-columns:1fr 240px}}
+@media(min-width:900px){.pb-hero{grid-template-columns:1fr 280px}}
 .pb-hero h1{max-width:15ch}
 .pb-hero .lead{margin-bottom:0}
-.pb-reel{width:100%;max-width:240px;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(2deg)}
-@media(max-width:899px){.pb-reel{display:none}}
+.pb-film{position:relative;margin:0;width:100%;max-width:280px;justify-self:end;transform:rotate(2deg)}
+@media(max-width:899px){.pb-film{justify-self:center;max-width:260px;transform:none}}
+.pb-reel{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.pb-snd,.pb-mini{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,11,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f3efe6;font:inherit;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.pb-snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap}
+.pb-snd i,.pb-mini i{width:8px;height:8px;border-radius:50%;background:#777}
+.pb-snd[aria-pressed=true] i,.pb-mini i{background:var(--y);box-shadow:0 0 0 4px rgba(246,197,50,.25)}
+.pb-mini{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.pb-mini[hidden]{display:none}
+.pb-snd:focus-visible,.pb-mini:focus-visible{outline:2px solid var(--y);outline-offset:3px}
 .pb-main{gap:0;padding-top:12px}
 .pb-sum{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,34px);margin-bottom:22px}
 .pb-sum ol{list-style:none;padding:0;display:grid;gap:14px}

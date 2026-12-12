@@ -1,19 +1,10 @@
 {
-  "name": "vikash-portfolio-bridge",
-  "version": "1.0.0",
-  "description": "Vikash Saravanan \u2014 full-stack software and AI systems portfolio",
-  "main": "server.js",
+  "name": "vikash-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Vikash Saravanan: Founder & CEO, Logic Intelligence Technologies; CTO, Coimbatore Startup Community",
   "scripts": {
-    "start": "node server.js",
-    "dev": "npm run build && node scripts/preview.js",
     "build": "node scripts/build.js",
     "test": "npm run build && node --test tests/portfolio.smoke.cjs"
-  },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
-    "express": "^4.18.2",
-    "helmet": "^8.2.0",
-    "node-fetch": "^2.7.0"
   }
 }
