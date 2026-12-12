@@ -963,5 +963,7 @@ html.js.stk .scene[data-world=csc] .chip.c-b{display:inline-block;order:-1}
   .hero-fig{bottom:calc(6% + min(7.6vw,calc(var(--v)*30))*.92 + 14px);height:calc(100% - var(--bar) - 6% - min(7.6vw,calc(var(--v)*30))*.92 - 44px)}
 }
 @media (max-aspect-ratio:1/1){
-  .hero-fig{bottom:calc(max(14px,calc(var(--v)*2.2)) + 80px);height:calc(75% - min(17.4vw,calc(var(--v)*20))*1.78 - 14px - max(14px,calc(var(--v)*2.2)) - 80px)}
+  .hero-fig{bottom:calc(max(14px,calc(var(--v)*2.2)) + 74px);height:calc(75% - min(17.4vw,calc(var(--v)*20))*0.95 - max(14px,calc(var(--v)*2.2)) - 74px)}
+  .hero-type.back{z-index:3}
 }
+@media (min-aspect-ratio:1/1) and (min-width:700px){.hero-type{padding-right:0;gap:.32em}}
