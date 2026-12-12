@@ -946,3 +946,11 @@ html.js.stk .scene[data-world=csc] .chip.c-b{display:inline-block;order:-1}
 @media (min-aspect-ratio:1/1) and (max-height:520px){.js .deck-cap{display:none}}
 @media (prefers-reduced-motion:reduce){.js .dk img,.js .dk.top img{transition:none;transform:none}.js .deck-cap.in b,.js .deck-cap.in span{animation:none}}
 @media (max-width:520px){.ft-lines a{white-space:nowrap;font-size:min(3.05vw,.98rem);gap:8px}.ft-lines svg{width:26px;height:26px;padding:5px}}
+/* header: white ring on the photo, three-line menu icon */
+.brand .dp{box-shadow:0 0 0 2px #fff}
+.menu-btn i{width:20px;height:12px;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1.5px no-repeat;transition:background-size .3s var(--e)}
+.menu-btn i::before,.menu-btn i::after{width:20px}
+.menu-btn i::after{width:20px}
+.menu-open .menu-btn i{background-size:0 1.5px}
+.menu-open .menu-btn i::before{transform:translateY(5.25px) rotate(45deg)}
+.menu-open .menu-btn i::after{width:20px;transform:translateY(-5.25px) rotate(-45deg)}
