@@ -23,7 +23,8 @@ em{font-family:"Instr",Georgia,serif;font-style:italic;font-weight:400;color:var
 
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650}
 
-.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:#111;font-size:13px;font-weight:850;font-stretch:90%}
+.brand .dp{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--y)}
+.brand b{display:grid;place-items:center;height:22px;padding:0 6px;border-radius:6px;background:var(--y);color:#111;font-size:11px;font-weight:850;font-stretch:90%}
 
 .brand span{font-size:15px}
 
