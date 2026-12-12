@@ -1,0 +1,47 @@
+/* Playbooks: long-form guides in the same design as the effects page. */
+.pb-hero{display:grid;gap:clamp(24px,4vw,48px);align-items:end}
+@media(min-width:900px){.pb-hero{grid-template-columns:1fr 240px}}
+.pb-hero h1{max-width:15ch}
+.pb-hero .lead{margin-bottom:0}
+.pb-reel{width:100%;max-width:240px;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(2deg)}
+@media(max-width:899px){.pb-reel{display:none}}
+.pb-main{gap:0;padding-top:12px}
+.pb-sum{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,34px);margin-bottom:22px}
+.pb-sum ol{list-style:none;padding:0;display:grid;gap:14px}
+@media(min-width:820px){.pb-sum ol{grid-template-columns:repeat(3,1fr);gap:22px}}
+.pb-sum li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.pb-sum li b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--y);color:#111;font-size:13px;font-weight:850}
+.pb-chips{position:sticky;top:59px;z-index:10;padding:12px 0;background:rgba(11,11,12,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-bottom:8px}
+@media(max-width:640px){.pb-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pb-chips::-webkit-scrollbar{display:none}.pb-chips a{flex:none}}
+.pb-sec{padding-top:clamp(36px,6vw,64px);scroll-margin-top:120px}
+.pb-sec h2{font-size:clamp(30px,5vw,54px);font-weight:820;font-stretch:88%;letter-spacing:-.035em;line-height:1;max-width:18ch}
+.pb-sec .lead{margin:14px 0 24px}
+.pb-grid{display:grid;gap:16px}
+@media(min-width:820px){.pb-grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+.pb-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:130px}
+.pb-item h3{font-size:clamp(24px,3vw,32px);font-weight:800;font-stretch:90%;letter-spacing:-.03em;line-height:1.05}
+.pb-line{color:var(--ink);font-size:17px;font-weight:600;line-height:1.35}
+.pb-body{color:var(--mute);font-size:16px}
+.pb-stage{display:flex;gap:4px;flex-wrap:wrap}
+.pb-stage i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.pb-stage i.on{background:rgba(246,197,50,.12);border-color:rgba(246,197,50,.5);color:var(--y)}
+.pb-facts{display:grid;gap:10px;margin:4px 0 0}
+@media(min-width:620px){.pb-facts{grid-template-columns:repeat(2,1fr)}}
+.pb-facts div{border-top:1px solid var(--line);padding-top:10px}
+.pb-facts dt{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--y);margin-bottom:4px}
+.pb-facts dd{margin:0;color:var(--mute);font-size:15px}
+.pb-tools,.pb-note{font-size:15px;color:var(--mute);border-left:2px solid var(--y);padding-left:12px}
+.pb-tools b,.pb-note b{display:block;color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.pb-prompt{margin-top:6px}
+.pb-ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pb-ph span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pb-ph .copy{padding:9px 16px;font-size:14px}
+.pb-prompt .prompt{margin-top:10px;max-height:none}
+.pb-credit{margin-top:clamp(40px,6vw,64px);padding:18px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);font-size:14px}
+.pb-credit a{color:var(--y)}
+.pb-more{display:grid;gap:14px;margin:22px 0 10px}
+@media(min-width:720px){.pb-more{grid-template-columns:repeat(2,1fr)}}
+.pb-next{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .2s}
+.pb-next span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pb-next b{font-size:clamp(20px,2.4vw,26px);font-weight:800;font-stretch:90%;letter-spacing:-.02em;line-height:1.1}
+.pb-next:hover,.pb-next:focus-visible{border-color:var(--y)}

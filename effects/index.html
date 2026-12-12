@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 effects that make a website feel premium · Vikash Saravanan</title>
+<meta name="description" content="Try 10 website effects live, then copy the prompt that builds each one. Free, from Vikash Saravanan, Founder of Logic Intelligence Technologies.">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://vikash.logicintelligencetechnologies.in/effects/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vikash.logicintelligencetechnologies.in/effects/">
+<meta property="og:title" content="10 effects that make a website feel premium">
+<meta property="og:description" content="Try each effect live, then copy its prompt. Free.">
+<meta property="og:image" content="https://vikash.logicintelligencetechnologies.in/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/effects/effects.css">
+<script src="/effects/effects.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Vikash Saravanan, home"><b>VS</b><span>Vikash Saravanan</span></a>
+  <a class="call" href="https://wa.me/917550067712?text=Hi%20Vikash%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener noreferrer">Book a call</a>
+</header>
+
+<section class="hero">
+  <p class="tag">Free · from the LIT studio</p>
+  <h1>10 effects that make a website feel <em>premium.</em></h1>
+  <p class="lead">Play with each effect right here. When you like one, copy its prompt and paste it into Claude, Cursor, Lovable, Bolt or v0.</p>
+  <label class="brandbox">
+    <span>Your brand name</span>
+    <input id="brand" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. Kovai Coffee House">
+  </label>
+  <p class="brand-note">Type it once. Every prompt below fills it in for you.</p>
+  <div class="meter" aria-live="polite"><i><b id="bar"></b></i><span id="count">0 of 10 copied</span></div>
+  <nav class="chips" aria-label="Effects">
+    <a href="#e1"><b>1</b>Glass shatter</a><a href="#e2"><b>2</b>Pond ripple</a><a href="#e3"><b>3</b>Silk page</a><a href="#e4"><b>4</b>Flashlight mode</a><a href="#e5"><b>5</b>Pour scroll</a><a href="#e6"><b>6</b>Photo trail</a><a href="#e7"><b>7</b>Sunset scroll</a><a href="#e8"><b>8</b>Follow text</a><a href="#e9"><b>9</b>Book flip</a><a href="#e10"><b>10</b>Liquid glass</a>
+  </nav>
+</section>
+
+<main>
+<article class="fx" id="e1" data-n="1">
+  <div class="demo d-shatter" data-demo="shatter"><canvas></canvas><span class="hint">Tap the glass</span></div>
+  <div class="fx-body">
+    <p class="fx-n">01 <span>/ 10</span></p>
+    <h2>Glass shatter</h2>
+    <p class="what">One tap and the whole screen breaks like a pane of glass.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p1">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p1">Read it</button></div>
+<pre class="prompt" id="p1" hidden>Build a one-page landing site for [BRAND] that opens with a "glass shatter" entrance.
+Effect:
+- The first screen is a cover: the brand name, one short line, and a soft pulsing "Tap to enter" hint.
+- On click or tap, draw the cover into a canvas, then cut it into 60 to 100 irregular triangles using a jittered grid, so every piece has a different shape.
+- Each shard flies away from the tap point. Pieces near the tap move fastest. Add gravity, a little spin, a slight 3D tilt and a fade over about 1.2 seconds.
+- Give every shard a thin bright edge so it reads as glass, and flash a quick white burst with crack lines at the tap point for the first 80 ms.
+- Behind the shards, the real page is already waiting, so the break works as a reveal, not a loading screen.
+Quality: 60 fps with requestAnimationFrame, a canvas sized for devicePixelRatio, mouse and touch support, and a simple fade instead of the shatter when prefers-reduced-motion is on. Plain HTML, CSS and JavaScript in one file, no frameworks.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e2" data-n="2">
+  <div class="demo d-ripple" data-demo="ripple"><canvas></canvas><span class="hint">Drag across the water</span></div>
+  <div class="fx-body">
+    <p class="fx-n">02 <span>/ 10</span></p>
+    <h2>Pond ripple</h2>
+    <p class="what">Touch the page and it ripples like still water.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p2">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p2">Read it</button></div>
+<pre class="prompt" id="p2" hidden>Build a calm one-page site for [BRAND] (wellness, spa or tea mood) with a "pond ripple" hero over a full-screen photo [PHOTO OF WATER].
+Effect:
+- Run a 2D wave simulation on a small height grid (about 160 x 120). Each frame, every cell becomes the average of its four neighbours minus its previous value, then multiply by 0.985 so waves fade.
+- Moving the cursor drops a small ripple at that point. A click drops a bigger one.
+- Render the photo in WebGL and bend its texture coordinates by the slope of the wave, so the photo refracts like real water. Add a soft highlight on the wave crests.
+- When nobody touches the page, let a raindrop fall somewhere every couple of seconds.
+- Place a large serif headline "[HEADLINE]" and one button over the water, always readable.
+Quality: 60 fps, resize-safe, finger drags make ripples on phones, a still photo if WebGL is missing, and no motion when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e3" data-n="3">
+  <div class="demo d-silk" data-demo="silk"><canvas></canvas><span class="hint">Grab the silk and pull</span></div>
+  <div class="fx-body">
+    <p class="fx-n">03 <span>/ 10</span></p>
+    <h2>Silk page</h2>
+    <p class="what">The page hangs like a sheet of silk and your cursor pulls the fabric.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p3">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p3">Read it</button></div>
+<pre class="prompt" id="p3" hidden>Build a landing page for [BRAND] (fashion, textiles or jewellery mood) where the hero hangs like a sheet of silk.
+Effect:
+- Put the hero artwork and the headline "[HEADLINE]" on a cloth mesh of about 30 x 22 points, drawn with WebGL.
+- Simulate the cloth with Verlet integration: pin the top row like a curtain rod, let the rest hang with gravity, and keep neighbouring points at their rest distance.
+- The cursor grabs the fabric: points near it follow the drag, so the sheet folds, stretches a little and swings back when released.
+- Light the cloth from its surface normals so every fold gets a satin highlight and a soft shadow.
+- When the cursor is still, a light breeze keeps the sheet moving gently.
+Quality: 60 fps, touch drag works, the text is easy to read once the cloth settles, a flat image when WebGL is missing, and a still sheet when prefers-reduced-motion is on. One HTML file, no build step.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e4" data-n="4">
+  <div class="demo d-torch" data-demo="torch">
+    <div class="torch-page">
+      <p class="tp-k">Live call · Agent 07</p>
+      <p class="tp-h">Find the <em>clone</em></p>
+      <p class="tp-s">One of these voices is synthetic. Shine the light and listen closely.</p>
+    </div>
+    <div class="torch-dark"></div>
+    <span class="hint">Move to look around</span>
+  </div>
+  <div class="fx-body">
+    <p class="fx-n">04 <span>/ 10</span></p>
+    <h2>Flashlight mode</h2>
+    <p class="what">The whole page is dark and your cursor is the flashlight.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p4">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p4">Read it</button></div>
+<pre class="prompt" id="p4" hidden>Build a moody one-page site for [BRAND] where the whole page is dark and the cursor is a flashlight.
+Effect:
+- Design the page normally first: a bold headline "[HEADLINE]", a short line, three feature cards and a button.
+- Cover everything with a full-screen layer whose background is a radial gradient: fully transparent at the cursor, fading to near-black (about 98% opacity) at the edge of the beam.
+- Drive the beam position with two CSS custom properties (--x and --y) updated on pointermove, and ease them so the light trails the cursor slightly.
+- Make the beam wider on phones, follow the finger while it touches, and wander slowly on its own when nobody moves.
+- Add a small hint at the start: "Move to look around".
+Quality: smooth 60 fps, the dark layer never blocks clicks (pointer-events: none), all text stays in the HTML for screen readers, and the page is fully lit when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e5" data-n="5">
+  <div class="demo d-pour" data-demo="pour"><canvas></canvas><span class="hint">Scroll the page to pour</span></div>
+  <div class="fx-body">
+    <p class="fx-n">05 <span>/ 10</span></p>
+    <h2>Pour scroll</h2>
+    <p class="what">Scroll and the page fills up like a glass.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p5">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p5">Read it</button></div>
+<pre class="prompt" id="p5" hidden>Build a one-page site for [BRAND] (a drinks, coffee or juice brand) where scrolling pours liquid into the page.
+Effect:
+- A full-screen canvas sits behind the content. Map scroll progress (0 to 1) to the liquid level, from the bottom of the screen to the top.
+- Draw the liquid surface as two layered sine waves that move sideways and slosh harder when the user scrolls fast. Ease the level so it never jumps.
+- Draw the huge headline "[HEADLINE]" twice: as an outline above the liquid and in a solid contrasting colour inside it (clip the second copy to the liquid shape), so the text changes colour as it fills.
+- Add small rising bubbles inside the liquid and a counter in the corner that reads "64% full".
+Quality: 60 fps, devicePixelRatio aware, smooth on phones, and a static half-full glass when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e6" data-n="6">
+  <div class="demo d-trail" data-demo="trail">
+    <p class="trail-name">Vikash</p>
+    <img src="/assets/img/trail/t01.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t02.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t03.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t04.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t05.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t06.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t07.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t08.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t09.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t10.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t11.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t12.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t13.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t14.webp" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="hint">Move or drag here</span>
+  </div>
+  <div class="fx-body">
+    <p class="fx-n">06 <span>/ 10</span></p>
+    <h2>Photo trail</h2>
+    <p class="what">Move your cursor and your photos drop behind it like a trail.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p6">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p6">Read it</button></div>
+<pre class="prompt" id="p6" hidden>Build a portfolio home page for [BRAND] where moving the cursor leaves a trail of photos.
+Effect:
+- A huge name "[BRAND]" sits in the centre of a warm off-white page.
+- Load 10 to 15 photos [YOUR PHOTOS, 4:5 ratio]. Each time the cursor travels about 90 px, place the next photo, centred on the cursor, on top of the previous ones.
+- Each photo pops in (scale 0.6 to 1 with a small random tilt), holds for a moment, then shrinks and fades out over about 0.8 seconds. Keep at most 8 on screen.
+- Faster movement drops photos closer together. On phones, finger drags make the trail.
+- When nobody touches the page, a slow figure-of-eight path draws the trail by itself.
+Quality: transforms and opacity only (no layout changes), photos preloaded and decoded before use, 60 fps, and a simple photo grid when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e7" data-n="7">
+  <div class="demo d-sunset" data-demo="sunset"><canvas></canvas><span class="hint">Scroll the page to set the sun</span></div>
+  <div class="fx-body">
+    <p class="fx-n">07 <span>/ 10</span></p>
+    <h2>Sunset scroll</h2>
+    <p class="what">Scroll down, the sun sets and the whole page turns to night.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p7">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p7">Read it</button></div>
+<pre class="prompt" id="p7" hidden>Build a one-page site for [BRAND] (a resort, homestay or travel brand) where scrolling sets the sun.
+Effect:
+- A fixed full-screen canvas shows a simple landscape: sky, a sun, layered hills and a small town with windows.
+- Map scroll progress to time of day. Blend the sky through four gradient keyframes: afternoon blue, golden hour, deep orange sunset and navy night.
+- The sun sinks behind the hills and turns redder as it goes down. The hills darken layer by layer.
+- After sunset, stars fade in and twinkle, and the town's windows switch on one by one.
+- The page text changes from dark to light at the right moment so it is always readable. The headline is "[HEADLINE]".
+Quality: 60 fps, devicePixelRatio aware, colours blended in RGB with easing so there is no banding, and a single golden-hour frame when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e8" data-n="8">
+  <div class="demo d-follow" data-demo="follow">
+    <p class="follow-word" aria-label="LET'S BUILD"><span aria-hidden="true">L</span><span aria-hidden="true">E</span><span aria-hidden="true">T</span><span aria-hidden="true">'</span><span aria-hidden="true">S</span><i></i><span aria-hidden="true">B</span><span aria-hidden="true">U</span><span aria-hidden="true">I</span><span aria-hidden="true">L</span><span aria-hidden="true">D</span></p>
+    <span class="hint">Move around the letters</span>
+  </div>
+  <div class="fx-body">
+    <p class="fx-n">08 <span>/ 10</span></p>
+    <h2>Follow text</h2>
+    <p class="what">Every letter of your headline turns to look at your cursor.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p8">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p8">Read it</button></div>
+<pre class="prompt" id="p8" hidden>Build a bold one-page site for [BRAND] where every letter of the headline turns to follow the cursor.
+Effect:
+- Split the headline "[HEADLINE]" into one span per letter. Keep the full text in an aria-label for screen readers.
+- Give the letters a chunky 3D look with a stack of 6 offset text-shadows in darker shades of the main colour.
+- On pointermove, measure the angle from each letter's centre to the cursor and rotate that letter in 3D (rotateY up to 35 degrees, rotateX up to 25 degrees) so it faces the cursor. Letters closer to the cursor turn more.
+- Ease every letter towards its target angle, so the word moves like a crowd turning its head, not a single block.
+- When nobody moves, let an invisible point wander slowly so the letters keep looking around.
+Quality: 60 fps, transforms only, works with touch, and the letters stay still when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e9" data-n="9">
+  <div class="demo d-book" data-demo="book">
+    <div class="book">
+      <div class="leaf l3">
+        <div class="pg f"><b>Contact</b><span>Say hello on WhatsApp</span></div>
+        <div class="pg b"></div>
+      </div>
+      <div class="leaf l2">
+        <div class="pg f"><b>Work</b><span>Voice · Shield · Care</span></div>
+        <div class="pg b"><b>Circle</b><span>Coimbatore Startup Community</span></div>
+      </div>
+      <div class="leaf l1">
+        <div class="pg f"><b>The LIT Book</b><span>Turn the page</span></div>
+        <div class="pg b"><b>Hello</b><span>I'm Vikash, from Coimbatore</span></div>
+      </div>
+    </div>
+    <span class="hint">Tap or swipe to turn</span>
+  </div>
+  <div class="fx-body">
+    <p class="fx-n">09 <span>/ 10</span></p>
+    <h2>Book flip</h2>
+    <p class="what">Every scroll turns the site like a page in a book.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p9">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p9">Read it</button></div>
+<pre class="prompt" id="p9" hidden>Build a site for [BRAND] (a restaurant, bookshop or studio) that reads like a printed book.
+Effect:
+- Each section of the site is one page: cover, our story, menu or work, gallery, contact. Pages sit on top of each other, hinged on the left edge.
+- A wheel step, swipe, arrow key or tap on the right half turns one page forward. A tap on the left half turns back.
+- Turn the page with a CSS 3D rotateY from 0 to -180 degrees around its left edge (perspective about 1400 px, ease about 0.9 s). The back of each page is the next page's left side.
+- Add paper colour, a soft inner shadow along the spine, and a shadow that sweeps across the page underneath while it turns.
+- The cover uses a rich colour with the title "[BRAND]" in a serif italic.
+Quality: no scroll-jacking on phones (swipes only), keyboard accessible, smooth 60 fps, and an instant change instead of the turn when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+
+<article class="fx" id="e10" data-n="10">
+  <div class="demo d-glass" data-demo="glass">
+    <div class="glass-feed"><div class="gf-in">
+      <div class="gf gf0"><b>Voice</b></div><div class="gf gf1"><b>Shield</b></div><div class="gf gf2"><b>Care</b></div><div class="gf gf3"><b>Circle</b></div><div class="gf gf4"><b>Agents</b></div><div class="gf gf0"><b>Code</b></div><div class="gf gf1"><b>Ship</b></div><div class="gf gf2"><b>Scale</b></div><div class="gf gf3"><b>Voice</b></div><div class="gf gf4"><b>Shield</b></div>
+    </div></div>
+    <div class="glass-bar"><span>Home</span><span>Work</span><span>Contact</span><i class="glass-pill"></i></div>
+    <span class="hint">Drag the glass bar</span>
+  </div>
+  <div class="fx-body">
+    <p class="fx-n">10 <span>/ 10</span></p>
+    <h2>Liquid glass</h2>
+    <p class="what">Your menu is glass and everything bends through it as you scroll.</p>
+    <div class="fx-act"><button class="copy" type="button" data-copy="p10">Copy prompt</button><button class="peek" type="button" aria-expanded="false" aria-controls="p10">Read it</button></div>
+<pre class="prompt" id="p10" hidden>Build a one-page site for [BRAND] with a floating "liquid glass" navigation bar.
+Effect:
+- A pill-shaped nav bar floats near the top with 3 or 4 links. Under it, colourful content cards scroll past.
+- Make the bar look like real glass: a light translucent fill, a backdrop blur, raised saturation, a bright inner top edge and a soft drop shadow.
+- In Chromium browsers, add an SVG filter (feTurbulence plus feDisplacementMap) to the backdrop-filter, so the content behind the bar bends and warps as it scrolls under it. Other browsers get the plain blur.
+- A highlighted pill slides between links with a springy ease when you tap one. The bar can be dragged and springs back when released.
+- The page headline is "[HEADLINE]".
+Quality: 60 fps, readable link text over any colour (soft text shadow), works with touch, and no springs when prefers-reduced-motion is on. One HTML file.</pre>
+  </div>
+</article>
+</main>
+
+<section class="cta">
+  <p class="tag">Want it built for you?</p>
+  <h2>I build sites, agents and automations <em>like these.</em></h2>
+  <p class="lead">See what I make, read the free playbooks, and reach me from my site.</p>
+  <div class="cta-row">
+    <a class="btn y" href="/">See my work</a>
+    <a class="btn" href="https://wa.me/917550067712?text=Hi%20Vikash%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener noreferrer">Book a call</a>
+    <a class="btn" href="https://www.logicintelligencetechnologies.in" target="_blank" rel="noopener noreferrer">Logic Intelligence Technologies</a>
+  </div>
+</section>
+<footer class="foot">
+  <p>Made by Vikash Saravanan · <a href="/">vikash.logicintelligencetechnologies.in</a></p>
+  <p class="small">This page does not track you and sets no cookies.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick your stack from what users do · Vikash Saravanan</title>
+<meta name="description" content="Write each user action, turn it into a feature, and give each feature one tool. The twelve tools behind a real site, and the glue that keeps them safe.">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://vikash.logicintelligencetechnologies.in/playbooks/stack/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vikash.logicintelligencetechnologies.in/playbooks/stack/">
+<meta property="og:title" content="Pick your stack from what users do">
+<meta property="og:description" content="Write each user action, turn it into a feature, and give each feature one tool. The twelve tools behind a real site, and the glue that keeps them safe.">
+<meta property="og:image" content="https://vikash.logicintelligencetechnologies.in/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/effects/effects.css">
+<link rel="stylesheet" href="/playbooks/playbook.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pick your stack from what users do", "description": "Write each user action, turn it into a feature, and give each feature one tool. The twelve tools behind a real site, and the glue that keeps them safe.", "url": "https://vikash.logicintelligencetechnologies.in/playbooks/stack/", "author": {"@type": "Person", "name": "Vikash Saravanan", "url": "https://vikash.logicintelligencetechnologies.in/"}, "publisher": {"@type": "Organization", "name": "Logic Intelligence Technologies", "url": "https://www.logicintelligencetechnologies.in"}, "inLanguage": "en", "image": "https://vikash.logicintelligencetechnologies.in/assets/og.jpg"}</script>
+<script src="/playbooks/playbook.js" defer></script>
+</head>
+<body class="pb">
+<header class="top">
+  <a class="brand" href="/" aria-label="Vikash Saravanan, home"><b>VS</b><span>Vikash Saravanan</span></a>
+  <a class="call" href="https://wa.me/917550067712?text=Hi%20Vikash%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener noreferrer">Book a call</a>
+</header>
+<section class="hero pb-hero">
+  <div class="pb-hero-t">
+    <p class="tag">Playbook 05 · Getting started · 8 min read</p>
+    <h1>Pick your stack from <em>what users do.</em></h1>
+    <p class="lead">Most beginners buy tools first and decide what to build later, like filling a kitchen before choosing a menu. Do it the other way round. Write down what your users will do, turn each action into a feature, and give each feature exactly one tool.</p>
+  </div>
+  <video class="pb-reel" src="/assets/vid/r5.mp4" poster="/assets/vid/r5.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+</section>
+<main class="pb-main">
+  <section class="pb-sum" aria-label="The 30-second version">
+    <p class="tag">The 30-second version</p>
+    <ol><li><b>1</b><span>A portfolio needs hosting and a domain. Members add sign-in and a database. Selling adds payments and confirmation emails.</span></li><li><b>2</b><span>Add each tool only when a user action needs it. If no action needs a tool, you do not need it yet.</span></li><li><b>3</b><span>Tools are the easy part. The glue between them is where apps break: database rules on every table, secrets only on the server, and orders marked paid only by a signed webhook.</span></li></ol>
+  </section>
+  <nav class="chips pb-chips" aria-label="Sections"><a href="#s1"><b>1</b>Plan first</a><a href="#s2"><b>2</b>The real stack</a><a href="#s3"><b>3</b>The glue</a></nav>
+  <section class="pb-sec" id="s1"><p class="tag">Plan first</p><h2>From user action to feature to tool.</h2><p class="lead">Three rows cover most small businesses we build for at LIT.</p><div class="pb-grid"><article class="pb-item" id="c1"><p class="fx-n">01</p><h3>Open the site</h3><p class="pb-line">Hosting and a domain.</p><p class="pb-body">Vercel or Netlify to host, and a registrar (GoDaddy, Namecheap or Cloudflare) to own the name and point it at the host.</p></article><article class="pb-item" id="c2"><p class="fx-n">02</p><h3>Sign in and save things</h3><p class="pb-line">Authentication and a database.</p><p class="pb-body">Supabase gives you sign-in, a Postgres database and small server functions in one place, with Resend sending the sign-in codes.</p></article><article class="pb-item" id="c3"><p class="fx-n">03</p><h3>Pay for something</h3><p class="pb-line">Payments and a receipt.</p><p class="pb-body">Razorpay or Cashfree for Indian payments and UPI, Stripe for international cards, and an email with the receipt.</p></article></div></section><section class="pb-sec" id="s2"><p class="tag">The real stack</p><h2>Twelve tools, one job each.</h2><p class="lead">This is a typical production stack for a small content and membership site. Each tool earns its place through one user action.</p><div class="pb-grid"><article class="pb-item" id="c4"><p class="fx-n">04</p><h3>Claude Code</h3><p class="pb-line">Writes and changes the code with you.</p><p class="pb-body">Who needs it: you, every time you build a feature in plain English.</p></article><article class="pb-item" id="c5"><p class="fx-n">05</p><h3>GitHub</h3><p class="pb-line">Keeps every version and checks each change.</p><p class="pb-body">Who needs it: you, so a bad change never ships quietly.</p></article><article class="pb-item" id="c6"><p class="fx-n">06</p><h3>Vercel or Netlify</h3><p class="pb-line">Hosts the site and puts each version live.</p><p class="pb-body">Who needs it: anyone who opens the site.</p></article><article class="pb-item" id="c7"><p class="fx-n">07</p><h3>Domain registrar</h3><p class="pb-line">Owns the name and points it at the host.</p><p class="pb-body">Who needs it: anyone who types your address.</p></article><article class="pb-item" id="c8"><p class="fx-n">08</p><h3>Supabase</h3><p class="pb-line">Sign-in, database and small server functions.</p><p class="pb-body">Who needs it: a member who signs in or saves something.</p></article><article class="pb-item" id="c9"><p class="fx-n">09</p><h3>Resend</h3><p class="pb-line">Sends sign-in codes and every other email.</p><p class="pb-body">Who needs it: a member waiting for a code or a receipt.</p></article><article class="pb-item" id="c10"><p class="fx-n">10</p><h3>A business inbox</h3><p class="pb-line">A real inbox people can reply to.</p><p class="pb-body">Zoho Mail or Google Workspace. Who needs it: anyone who writes back with a question.</p></article><article class="pb-item" id="c11"><p class="fx-n">11</p><h3>Cloudflare Turnstile</h3><p class="pb-line">Checks a real person, not a bot, is asking.</p><p class="pb-body">Who needs it: anyone requesting a sign-in code or submitting a form.</p></article><article class="pb-item" id="c12"><p class="fx-n">12</p><h3>Payments</h3><p class="pb-line">Takes the money and confirms it.</p><p class="pb-body">Razorpay, Cashfree or Stripe. Who needs it: a customer paying for a product or workshop.</p></article><article class="pb-item" id="c13"><p class="fx-n">13</p><h3>Analytics</h3><p class="pb-line">Shows what people actually do.</p><p class="pb-body">Privacy-friendly analytics such as Vercel Web Analytics or Plausible. Who needs it: you, deciding what to build next.</p></article><article class="pb-item" id="c14"><p class="fx-n">14</p><h3>Error monitoring</h3><p class="pb-line">Tells you when something breaks.</p><p class="pb-body">Sentry or similar. Who needs it: you, before a customer has to.</p></article><article class="pb-item" id="c15"><p class="fx-n">15</p><h3>Automation</h3><p class="pb-line">Connects tools without new code.</p><p class="pb-body">n8n or webhooks for follow-ups and notifications. Who needs it: you, once tasks start repeating.</p></article></div></section><section class="pb-sec" id="s3"><p class="tag">The glue</p><h2>Where apps really break.</h2><p class="lead">Every one of these has caused a real incident somewhere. Check all four before launch.</p><div class="pb-grid"><article class="pb-item" id="c16"><p class="fx-n">16</p><h3>Row Level Security on every table</h3><p class="pb-line">The database enforces who sees what.</p><p class="pb-body">Turn on Row Level Security in Supabase for every table and write a policy for each action. A table without a policy is a table anyone can read.</p><div class="pb-prompt"><div class="pb-ph"><span>Paste this into your AI</span><button class="copy" type="button" data-copy="c16-p">Copy prompt</button></div><pre class="prompt" id="c16-p">List every table in this Supabase project, confirm Row Level Security is enabled on each, and write the missing select, insert, update and delete policies so users can only access their own rows.</pre></div></article><article class="pb-item" id="c17"><p class="fx-n">17</p><h3>Secrets stay on the server</h3><p class="pb-line">Never in the browser bundle.</p><p class="pb-body">Service keys, payment secrets and API keys live in server environment variables only. Public keys are the only keys the browser may see.</p><div class="pb-prompt"><div class="pb-ph"><span>Paste this into your AI</span><button class="copy" type="button" data-copy="c17-p">Copy prompt</button></div><pre class="prompt" id="c17-p">Search this codebase for any secret key, service role key or API key that could reach the browser bundle, move each to a server-only environment variable, and add a check that fails the build if one leaks.</pre></div></article><article class="pb-item" id="c18"><p class="fx-n">18</p><h3>Paid means webhook-confirmed</h3><p class="pb-line">Trust the provider, not the browser.</p><p class="pb-body">A redirect back to your site is not proof of payment. Mark an order paid only after verifying the provider’s signed webhook.</p></article><article class="pb-item" id="c19"><p class="fx-n">19</p><h3>Bot protection on every form</h3><p class="pb-line">Forms attract bots within days.</p><p class="pb-body">Add Turnstile and rate limits to sign-up, sign-in, contact and any form that sends an email or SMS.</p></article></div></section>
+  <p class="pb-credit">This playbook is our own plain-English rewrite. For the original material and more depth, read Vimal, &quot;Twelve tools behind a real site, and how to pick yours from what users do&quot; (AI with Vimal) at <a href="https://aiwithvimal.com/r/app-stack" target="_blank" rel="noopener noreferrer">aiwithvimal.com</a>.</p>
+  <nav class="pb-more" aria-label="More playbooks"><a class="pb-next" href="/playbooks/blast-radius/"><span>Previous · Playbook 04</span><b>One service fails. Does your whole app go with it?</b></a><a class="pb-next" href="/playbooks/premium-web/"><span>Next · Playbook 06</span><b>How a premium website gets built</b></a></nav>
+</main>
+<section class="cta">
+  <p class="tag">Want it built for you?</p>
+  <h2>We build systems that <em>hold up</em> in production.</h2>
+  <p class="lead">Logic Intelligence Technologies builds websites, AI agents and automations for businesses, with a working prototype before you pay.</p>
+  <div class="cta-row">
+    <a class="btn y" href="/#playbooks">All playbooks</a>
+    <a class="btn" href="https://wa.me/917550067712?text=Hi%20Vikash%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener noreferrer">Book a call</a>
+    <a class="btn" href="/">About Vikash</a>
+  </div>
+</section>
+<footer class="foot">
+  <p>Written by Vikash Saravanan · <a href="https://www.logicintelligencetechnologies.in" target="_blank" rel="noopener noreferrer">Logic Intelligence Technologies</a></p>
+  <p class="small">This page does not track you and sets no cookies.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

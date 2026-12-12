@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One service fails. Does your whole app go with it? · Vikash Saravanan</title>
+<meta name="description" content="Blast radius explained with a shopping app: sort dependencies, add timeouts, retries, circuit breakers and queues, ship in stages and test failure on purpose.">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://vikash.logicintelligencetechnologies.in/playbooks/blast-radius/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vikash.logicintelligencetechnologies.in/playbooks/blast-radius/">
+<meta property="og:title" content="One service fails. Does your whole app go with it?">
+<meta property="og:description" content="Blast radius explained with a shopping app: sort dependencies, add timeouts, retries, circuit breakers and queues, ship in stages and test failure on purpose.">
+<meta property="og:image" content="https://vikash.logicintelligencetechnologies.in/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/effects/effects.css">
+<link rel="stylesheet" href="/playbooks/playbook.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "One service fails. Does your whole app go with it?", "description": "Blast radius explained with a shopping app: sort dependencies, add timeouts, retries, circuit breakers and queues, ship in stages and test failure on purpose.", "url": "https://vikash.logicintelligencetechnologies.in/playbooks/blast-radius/", "author": {"@type": "Person", "name": "Vikash Saravanan", "url": "https://vikash.logicintelligencetechnologies.in/"}, "publisher": {"@type": "Organization", "name": "Logic Intelligence Technologies", "url": "https://www.logicintelligencetechnologies.in"}, "inLanguage": "en", "image": "https://vikash.logicintelligencetechnologies.in/assets/og.jpg"}</script>
+<script src="/playbooks/playbook.js" defer></script>
+</head>
+<body class="pb">
+<header class="top">
+  <a class="brand" href="/" aria-label="Vikash Saravanan, home"><b>VS</b><span>Vikash Saravanan</span></a>
+  <a class="call" href="https://wa.me/917550067712?text=Hi%20Vikash%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener noreferrer">Book a call</a>
+</header>
+<section class="hero pb-hero">
+  <div class="pb-hero-t">
+    <p class="tag">Playbook 04 · Reliability · 9 min read</p>
+    <h1>One service fails. Does your <em>whole app</em> go with it?</h1>
+    <p class="lead">Every app depends on other services: a database, a payment provider, an email sender, an AI model. Some day one of them will fail. Blast radius is how far that failure spreads. Your job is to keep it small, so a broken email service delays an email instead of cancelling an order.</p>
+  </div>
+  <video class="pb-reel" src="/assets/vid/r4.mp4" poster="/assets/vid/r4.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+</section>
+<main class="pb-main">
+  <section class="pb-sum" aria-label="The 30-second version">
+    <p class="tag">The 30-second version</p>
+    <ol><li><b>1</b><span>Sort every dependency into two groups: must work right now, and can wait.</span></li><li><b>2</b><span>Give the can-wait group timeouts, limited retries, a circuit breaker and a queue or fallback.</span></li><li><b>3</b><span>Ship changes to a small group first, keep a rollback ready, and switch a dependency off in staging to test both the failure and the recovery.</span></li></ol>
+  </section>
+  <nav class="chips pb-chips" aria-label="Sections"><a href="#s1"><b>1</b>The core idea</a><a href="#s2"><b>2</b>Your app</a><a href="#s3"><b>3</b>The toolkit</a><a href="#s4"><b>4</b>Ship safely</a></nav>
+  <section class="pb-sec" id="s1"><p class="tag">The core idea</p><h2>One fuse for the house, or one breaker per room.</h2><p class="lead">In a tightly coupled app, one small fault darkens everything. In an isolated app, you fix the kitchen while the rest of the house carries on.</p><div class="pb-grid"><article class="pb-item" id="c1"><p class="fx-n">01</p><h3>A real example</h3><p class="pb-line">When one service took many down with it.</p><p class="pb-body">In November 2026, a fault in Microsoft’s Exchange Online email service spread to Outlook, Teams calendars, SharePoint, Copilot and partner connectors, because so much depended on it. Even recovery was risky: servers restarted with full traffic fell over again, and traffic had to be let back in step by step.</p></article><article class="pb-item" id="c2"><p class="fx-n">02</p><h3>The lesson</h3><p class="pb-line">Design for failure and for the return.</p><p class="pb-body">Assume every dependency will fail, decide in advance what users see when it does, and bring traffic back gradually after a fix.</p></article></div></section><section class="pb-sec" id="s2"><p class="tag">Your app</p><h2>A shopping app, four dependencies, one question.</h2><p class="lead">For each dependency ask: does the customer need this to succeed right now, or can it happen a moment later?</p><div class="pb-grid"><article class="pb-item" id="c3"><p class="fx-n">03</p><h3>Orders database</h3><p class="pb-line">Must work now.</p><p class="pb-body">Without it there is no order. If it is down, fail clearly and quickly, tell the customer, and protect it from a flood of retries.</p></article><article class="pb-item" id="c4"><p class="fx-n">04</p><h3>Payment provider</h3><p class="pb-line">Must work now, with care.</p><p class="pb-body">Use a timeout and an idempotency key so a retry can never charge twice. Mark an order paid only when the provider’s signed webhook confirms it.</p><div class="pb-prompt"><div class="pb-ph"><span>Paste this into your AI</span><button class="copy" type="button" data-copy="c4-p">Copy prompt</button></div><pre class="prompt" id="c4-p">Make checkout safe to retry: send an idempotency key with every payment request, add a 10 second timeout, and mark orders as paid only after verifying the provider’s signed webhook.</pre></div></article><article class="pb-item" id="c5"><p class="fx-n">05</p><h3>Email service</h3><p class="pb-line">Can wait.</p><p class="pb-body">Never send the confirmation email inside the checkout request. Save the order, put the email on a queue, and let a worker send it with retries. If email is down, the order still succeeds and the email arrives later.</p><div class="pb-prompt"><div class="pb-ph"><span>Paste this into your AI</span><button class="copy" type="button" data-copy="c5-p">Copy prompt</button></div><pre class="prompt" id="c5-p">Move all email sending out of request handlers into a background queue with up to 5 retries and exponential backoff, and record each message’s status so failed sends can be retried from an admin page.</pre></div></article><article class="pb-item" id="c6"><p class="fx-n">06</p><h3>Recommendations</h3><p class="pb-line">Nice to have.</p><p class="pb-body">Give it a short timeout and a fallback (best sellers). If it is slow or down, the page simply shows the fallback.</p></article></div></section><section class="pb-sec" id="s3"><p class="tag">The toolkit</p><h2>Five tools that keep failures small.</h2><p class="lead">Use them in this order. Most apps need only the first three.</p><div class="pb-grid"><article class="pb-item" id="c7"><p class="fx-n">07</p><h3>Timeouts</h3><p class="pb-line">Never wait forever.</p><p class="pb-body">Every outside call gets a time limit that suits the user’s patience: a few seconds for page data, longer for background work.</p></article><article class="pb-item" id="c8"><p class="fx-n">08</p><h3>Limited retries with backoff</h3><p class="pb-line">Try again, gently.</p><p class="pb-body">Retry two or three times with growing, slightly random waits. Retrying instantly and endlessly turns a hiccup into an attack on the struggling service.</p></article><article class="pb-item" id="c9"><p class="fx-n">09</p><h3>Circuit breaker</h3><p class="pb-line">Stop calling what is broken.</p><p class="pb-body">After repeated failures, stop calling the service for a short period and use the fallback. Then let one request through to test recovery.</p></article><article class="pb-item" id="c10"><p class="fx-n">10</p><h3>Queues</h3><p class="pb-line">Do it later, reliably.</p><p class="pb-body">Anything that can wait goes on a queue. Failed jobs move to a dead-letter queue you can inspect and replay.</p></article><article class="pb-item" id="c11"><p class="fx-n">11</p><h3>Bulkheads</h3><p class="pb-line">Separate pools for separate jobs.</p><p class="pb-body">Give each dependency its own connection pool or worker group, so one slow service cannot use up every connection.</p><div class="pb-prompt"><div class="pb-ph"><span>Paste this into your AI</span><button class="copy" type="button" data-copy="c11-p">Copy prompt</button></div><pre class="prompt" id="c11-p">For every external dependency in this app, list whether it must work now or can wait, and add the matching protection: timeout, limited retries with backoff, circuit breaker, queue or fallback.</pre></div></article></div></section><section class="pb-sec" id="s4"><p class="tag">Ship safely</p><h2>Small rollouts, quick rollbacks, rehearsed failure.</h2><p class="lead">Most outages start with a change. These habits keep a bad change from reaching everyone.</p><div class="pb-grid"><article class="pb-item" id="c12"><p class="fx-n">12</p><h3>Canary releases</h3><p class="pb-line">A few users first.</p><p class="pb-body">Release to a small share of traffic, watch errors and latency, then widen the rollout step by step.</p></article><article class="pb-item" id="c13"><p class="fx-n">13</p><h3>Feature flags</h3><p class="pb-line">Switch it off without deploying.</p><p class="pb-body">Wrap risky features in a flag so you can turn them off in seconds.</p></article><article class="pb-item" id="c14"><p class="fx-n">14</p><h3>One-click rollback</h3><p class="pb-line">Always know the way back.</p><p class="pb-body">Keep the previous release ready. On Vercel and similar hosts, promoting the last good deployment takes seconds.</p></article><article class="pb-item" id="c15"><p class="fx-n">15</p><h3>Test failure in staging</h3><p class="pb-line">Break it on purpose.</p><p class="pb-body">Switch off the email service in staging, place an order, and confirm the order succeeds and the email arrives after recovery. Do the same for every can-wait dependency.</p></article></div></section>
+  <p class="pb-credit">This playbook is our own plain-English rewrite. For the original material and more depth, read Vimal, &quot;One service goes down. Does your whole app go with it?&quot; (AI with Vimal) at <a href="https://aiwithvimal.com/r/blast-radius" target="_blank" rel="noopener noreferrer">aiwithvimal.com</a>.</p>
+  <nav class="pb-more" aria-label="More playbooks"><a class="pb-next" href="/playbooks/cdn/"><span>Previous · Playbook 03</span><b>CDNs, explained from the request up</b></a><a class="pb-next" href="/playbooks/stack/"><span>Next · Playbook 05</span><b>Pick your stack from what users do</b></a></nav>
+</main>
+<section class="cta">
+  <p class="tag">Want it built for you?</p>
+  <h2>We build systems that <em>hold up</em> in production.</h2>
+  <p class="lead">Logic Intelligence Technologies builds websites, AI agents and automations for businesses, with a working prototype before you pay.</p>
+  <div class="cta-row">
+    <a class="btn y" href="/#playbooks">All playbooks</a>
+    <a class="btn" href="https://wa.me/917550067712?text=Hi%20Vikash%2C%20I%27d%20like%20to%20book%20a%20call." target="_blank" rel="noopener noreferrer">Book a call</a>
+    <a class="btn" href="/">About Vikash</a>
+  </div>
+</section>
+<footer class="foot">
+  <p>Written by Vikash Saravanan · <a href="https://www.logicintelligencetechnologies.in" target="_blank" rel="noopener noreferrer">Logic Intelligence Technologies</a></p>
+  <p class="small">This page does not track you and sets no cookies.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

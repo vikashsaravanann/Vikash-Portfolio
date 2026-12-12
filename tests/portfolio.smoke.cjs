@@ -6,9 +6,12 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "../dist");
 const pages = [
   "index.html",
-  "voiceshield.html",
-  "logic-voice.html",
-  "business-ai.html",
+  "404.html",
+  "effects/index.html",
+  ...fs
+    .readdirSync(path.join(root, "playbooks"), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => `playbooks/${d.name}/index.html`),
 ];
 test("all internal page links, anchors and asset references resolve in the publish output", () => {
   for (const page of pages) {
@@ -21,7 +24,8 @@ test("all internal page links, anchors and asset references resolve in the publi
     for (const [, reference] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^(https?:|mailto:|tel:|data:)/.test(reference)) continue;
       const [file, hash] = reference.split("#");
-      const target = path.join(root, file || page);
+      let target = file ? path.join(root, file.startsWith("/") ? file : path.join(path.dirname(page), file)) : path.join(root, page);
+      if (file && file.endsWith("/")) target = path.join(target, "index.html");
       assert.ok(fs.existsSync(target), `${page}: missing ${reference}`);
       if (hash)
         assert.ok(
@@ -29,8 +33,8 @@ test("all internal page links, anchors and asset references resolve in the publi
           `${page}: missing anchor ${reference}`,
         );
     }
-    assert.ok(html.includes("createwithvikash@gmail.com"));
-    assert.ok(!html.includes("vikash07052008@gmail.com"));
+    assert.ok(!html.includes("vikash07052008@gmail.com"), `${page}: no private email`);
+    assert.ok(!/meta global|meta's|hackathon 2026 —|muse spark/i.test(html), `${page}: no Meta hackathon references`);
     assert.ok(
       !html.includes("github.com/vikashsaravanann/logic-voice"),
       "Do not link visitors to the private repository",
@@ -62,9 +66,15 @@ test("only intended public content is included in the deployable build", () => {
   ])
     assert.equal(fs.existsSync(path.join(root, name)), false, name);
 });
-test("offline core asset list resolves without caching unavailable files", () => {
+test("home page shows the contact details and the playbooks it links to", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.ok(html.includes("vikash@logicintelligencetechnologies.in"));
+  assert.ok(html.includes("wa.me/917550067712"));
+  for (const slug of ["system-basics", "ai-agents", "cdn", "blast-radius", "stack", "premium-web"])
+    assert.ok(html.includes(`/playbooks/${slug}/`), slug);
+});
+test("the service worker only removes the old offline cache", () => {
   const worker = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  const list = worker.match(/const CORE_URLS = \[([\s\S]*?)\]/)[1];
-  for (const [, file] of list.matchAll(/"([^"]+)"/g))
-    assert.ok(fs.existsSync(path.join(root, file)), file);
+  assert.ok(worker.includes("unregister()"));
+  assert.ok(!worker.includes("fetch"), "no request interception");
 });

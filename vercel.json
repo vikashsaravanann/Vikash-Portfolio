@@ -3,14 +3,32 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/voiceshield.html", "destination": "/#work", "permanent": true },
+    { "source": "/voiceshield", "destination": "/#work", "permanent": true },
+    { "source": "/logic-voice.html", "destination": "/#work", "permanent": true },
+    { "source": "/logic-voice", "destination": "/#work", "permanent": true },
+    { "source": "/business-ai.html", "destination": "/#showcases", "permanent": true },
+    { "source": "/business-ai", "destination": "/#showcases", "permanent": true },
+    { "source": "/certificate-viewer.html", "destination": "/#moments", "permanent": true },
+    { "source": "/certificate-viewer", "destination": "/#moments", "permanent": true },
+    { "source": "/prompts", "destination": "/effects/", "permanent": true },
+    { "source": "/resume", "destination": "/assets/docs/Vikash_Saravanan_Resume.pdf", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
+    },
+    {
+      "source": "/assets/(fonts|img|vid|icons)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
     },
     {
       "source": "/sw.js",
