@@ -959,8 +959,9 @@ html.js.stk .scene[data-world=csc] .chip.c-b{display:inline-block;order:-1}
 .res-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#111;border:1px solid rgba(243,238,229,.18);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 @media (min-width:1100px){#playbooks .res-head{padding-right:500px}#playbooks .res-film{width:460px}}
 /* hero: photo lifted clear of the name, with a small gap; no photo behind the Code/Voice/Care/Circle band */
-.open-card{display:none}
-.hero-fig{height:56%}
 @media (min-aspect-ratio:1/1) and (min-width:700px){
   .hero-fig{bottom:calc(6% + min(7.6vw,calc(var(--v)*30))*.92 + 14px);height:calc(100% - var(--bar) - 6% - min(7.6vw,calc(var(--v)*30))*.92 - 44px)}
+}
+@media (max-aspect-ratio:1/1){
+  .hero-fig{bottom:calc(max(14px,calc(var(--v)*2.2)) + 80px);height:calc(75% - min(17.4vw,calc(var(--v)*20))*1.78 - 14px - max(14px,calc(var(--v)*2.2)) - 80px)}
 }
