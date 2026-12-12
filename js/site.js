@@ -583,7 +583,7 @@
     var dt = lastT ? clamp((now - lastT) / 1000, 0.001, 0.05) : 0.016;
     lastT = now;
     var target = win.pageYOffset || 0, prev = sy;
-    if (snap || reduce || !finePtr || Math.abs(target - sy) > H * 3) sy = target; /* touch: follow the finger exactly, no lag */
+    if (snap || reduce || Math.abs(target - sy) > H * 3) sy = target;
     else sy += (target - sy) * (1 - Math.pow(0.0012, dt));
     if (Math.abs(target - sy) < 0.05) sy = target;
     var raw = (sy - prev) / (dt * 60);
