@@ -954,3 +954,7 @@ html.js.stk .scene[data-world=csc] .chip.c-b{display:inline-block;order:-1}
 .menu-open .menu-btn i{background-size:0 1.5px}
 .menu-open .menu-btn i::before{transform:translateY(5.25px) rotate(45deg)}
 .menu-open .menu-btn i::after{width:20px;transform:translateY(-5.25px) rotate(-45deg)}
+/* playbooks: LIT film in place of the desk photo */
+.res-film{max-width:min(100%,460px)}
+.res-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#111;border:1px solid rgba(243,238,229,.18);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media (min-width:1100px){#playbooks .res-head{padding-right:500px}#playbooks .res-film{width:460px}}
