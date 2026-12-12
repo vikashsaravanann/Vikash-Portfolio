@@ -858,3 +858,91 @@ html.js.stk .wa-bar{display:flex}
 html.js.stk .scene[data-world=csc] .photo.c-c{display:block;width:min(70%,280px)!important;--r:0deg}
 html.js.stk .scene[data-world=csc] .chip.c-b{display:inline-block;order:-1}
 .roles li,.roles li:first-child{text-align:center}.roles li:first-child{padding-left:6px}
+
+/* =================== round 5: laptop / desktop / TV chapter grids =================== */
+.c-g{display:none}
+/* map: true Kaveri, flowing water, live routes */
+.map .river{stroke:rgba(110,165,255,.28);stroke-width:4.5}
+.map .river-flow{fill:none;stroke:rgba(170,205,255,.75);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:3 9;animation:river 2.8s linear infinite}
+.map .sea-t{font:italic 400 8px var(--serif);fill:rgba(170,200,255,.55);text-anchor:middle}
+.map .town text.u{text-anchor:middle}
+.map .routes path.lit{opacity:.75;stroke-dasharray:2 3;animation:route 1.6s linear infinite}
+@keyframes river{to{stroke-dashoffset:-24}}
+@keyframes route{to{stroke-dashoffset:-10}}
+/* new cards */
+.litfacts ul,.events ol{list-style:none;margin:0;padding:0}
+.litfacts ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.litfacts li{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.litfacts li b{display:block;font-size:clamp(1.2rem,1.7vw,1.8rem);font-weight:850;font-stretch:88%;color:var(--acc);line-height:1}
+.litfacts li span{display:block;margin-top:5px;font-size:.72rem;line-height:1.3;color:var(--mute)}
+.litfacts-f{margin-top:10px;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.events ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px;position:relative}
+.events ol::before{content:"";position:absolute;left:6px;right:6px;top:7px;height:1px;background:linear-gradient(90deg,var(--acc),rgba(255,162,46,.15))}
+.events li{position:relative;padding-top:20px}
+.events li::before{content:"";position:absolute;left:0;top:2px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,162,46,.18)}
+.events li.next::before{background:transparent;border:1.5px dashed var(--acc);animation:dg-breathe2 2s ease-in-out infinite}
+@keyframes dg-breathe2{50%{box-shadow:0 0 0 7px rgba(255,162,46,.12)}}
+.events time{display:block;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.events b{display:block;font-size:.86rem;line-height:1.2;margin:4px 0 3px}
+.events span{display:block;font-size:.7rem;line-height:1.3;color:var(--mute)}
+.events span b{color:var(--ink)}
+/* contact lines + specialities */
+.ft-lines{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 0}
+.ft-lines a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:650;font-size:clamp(.82rem,1.05vw,.98rem);overflow-wrap:anywhere}
+.ft-lines svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:rgba(246,197,50,.14);fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ft-lines a:hover,.ft-lines a:focus-visible{color:var(--acc)}
+.ft-tag{font-family:"Instr",serif;font-style:italic;font-size:1.2rem;color:var(--acc);margin-top:4px}
+.ft-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.ft-pills i{font-style:normal;font-size:.68rem;font-weight:650;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+
+@media (min-aspect-ratio:1/1) and (min-width:900px) and (min-height:600px){
+  .js .scene[data-world=shield] .cards,.js .scene[data-world=lit] .cards,.js .scene[data-world=csc] .cards{display:grid;align-content:center;gap:16px}
+  .js .scene[data-world=shield] .cards>*,.js .scene[data-world=lit] .cards>*,.js .scene[data-world=csc] .cards>*{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;margin:0!important;--r:0deg!important}
+  /* 02 · console on top, logo + the two badges beneath, all on one grid */
+  .js .scene[data-world=shield] .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"con con" "logo b" "logo d";max-width:620px;justify-self:start}
+  .js .scene[data-world=shield] .c-a{grid-area:con}
+  .js .scene[data-world=shield] .logo-card.c-c{grid-area:logo;display:grid;place-items:center;align-self:stretch}
+  .js .scene[data-world=shield] .logo-card img{width:86%}
+  .js .scene[data-world=shield] .chip.c-b{grid-area:b;align-self:end;justify-self:stretch;text-align:center}
+  .js .scene[data-world=shield] .chip.c-d{grid-area:d;align-self:start;justify-self:stretch;text-align:center;display:block}
+  /* 03 · checklist + how LIT works, then the film full width, then the products */
+  .js .scene[data-world=lit] .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"todo facts" "film film" "apps apps";max-width:680px;margin-left:auto}
+  .js .scene[data-world=lit] .todo.c-a{grid-area:todo;width:auto!important}
+  .js .scene[data-world=lit] .litfacts{grid-area:facts;display:block}
+  .js .scene[data-world=lit] .shot.c-c{grid-area:film;display:block;aspect-ratio:16/9;max-height:min(46vh,400px);justify-self:center;width:100%!important}
+  .js .scene[data-world=lit] .shot video{width:100%;height:100%;object-fit:cover}
+  .js .scene[data-world=lit] .apps.c-f{grid-area:apps;justify-content:center;display:flex}
+  /* 05 · map beside the poster, the year's events underneath */
+  .js .scene[data-world=csc] .cards{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"map poster" "ev ev";max-width:800px;margin-left:auto}
+  .js .scene[data-world=csc] .mapc.c-a{grid-area:map}
+  .js .scene[data-world=csc] .photo.c-c{grid-area:poster;display:block;align-self:center;justify-self:center;width:100%!important;max-width:260px!important;border-radius:16px}
+  .js .scene[data-world=csc] .chip.c-b{grid-area:poster;align-self:start;justify-self:center;z-index:2;transform:translateY(-50%)!important}
+  .js .scene[data-world=csc] .events{grid-area:ev;display:block}
+}
+.bar{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}.bar.bar-off{transform:translateY(-120%);opacity:0;pointer-events:none}
+
+/* =================== round 5: moments =================== */
+.deck-cap{display:none}
+.js .deck-n i{position:relative;overflow:hidden;width:72px}
+.js .deck-n i b{position:absolute;inset:0;background:var(--ink);transform-origin:left center;transform:scaleX(var(--dp,0))}
+.js .dk img{transition:transform 7s cubic-bezier(.2,.7,.2,1)}
+.js .dk.top img{transform:scale(1.07)}
+.js .dk{transition:border-color .5s}
+.js .dk.top{border-color:rgba(243,238,229,.55)}
+.js .dk figcaption{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.js .dk.top figcaption{opacity:1;transform:none}
+.js .deck-cap{display:block;position:absolute;z-index:3;right:var(--pad);bottom:max(12px,env(safe-area-inset-bottom));max-width:58%;text-align:right;pointer-events:none}
+.js .deck-cap b{display:block;font-family:"Instr",serif;font-style:italic;font-weight:400;font-size:clamp(1.15rem,4.6vw,1.6rem);line-height:1.05;color:var(--ink)}
+.js .deck-cap span{display:none}
+.js .deck-cap.in b,.js .deck-cap.in span{animation:capin .6s cubic-bezier(.2,.8,.2,1) both}
+.js .deck-cap.in span{animation-delay:.08s}
+@keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (min-aspect-ratio:1/1) and (min-width:700px){
+  .js .deck-cap{left:var(--pad);right:auto;bottom:calc(var(--v)*9);width:min(40%,460px);max-width:none;text-align:left;border-left:2px solid rgba(243,238,229,.35);padding-left:16px}
+  .js .deck-cap b{font-size:clamp(1.6rem,2.4vw,2.6rem)}
+  .js .deck-cap span{display:block;margin-top:8px;font-size:clamp(.86rem,1vw,1.02rem);line-height:1.45;color:var(--mute);max-width:40ch}
+  .js .expo-head{top:44%}
+}
+@media (min-aspect-ratio:1/1) and (max-height:520px){.js .deck-cap{display:none}}
+@media (prefers-reduced-motion:reduce){.js .dk img,.js .dk.top img{transition:none;transform:none}.js .deck-cap.in b,.js .deck-cap.in span{animation:none}}
+@media (max-width:520px){.ft-lines a{white-space:nowrap;font-size:min(3.05vw,.98rem);gap:8px}.ft-lines svg{width:26px;height:26px;padding:5px}}

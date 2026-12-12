@@ -721,7 +721,14 @@
         el.style.setProperty("--d", Math.min(0.6, dep * 0.17).toFixed(3));
       }
       var top = Math.min(ND - 1, Math.floor(td + 0.45));
-      if (top !== lastDeck) { lastDeck = top; if (dnEl) dnEl.textContent = (top + 1 < 10 ? "0" : "") + (top + 1); }
+      if (expo) expo.style.setProperty("--dp", (clamp(td / Math.max(1, ND - 1), 0, 1)).toFixed(3));
+      if (top !== lastDeck) {
+        if (lastDeck > -1 && dks[lastDeck]) dks[lastDeck].classList.remove("top");
+        lastDeck = top; dks[top].classList.add("top");
+        if (dnEl) dnEl.textContent = (top + 1 < 10 ? "0" : "") + (top + 1);
+        var dcT = document.getElementById("dcT"), dcL = document.getElementById("dcL"), cap = dcT && dcT.parentNode, fc = dks[top].querySelector("figcaption");
+        if (cap && fc) { cap.classList.remove("in"); void cap.offsetWidth; dcT.textContent = fc.textContent; dcL.textContent = dks[top].getAttribute("data-line") || ""; cap.classList.add("in"); }
+      }
     }
     /* contact */
     if (L.outro && L.outroMe) {
@@ -892,4 +899,22 @@
     if (wantSound) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   });
   document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else sync(); });
+})();
+
+/* Phones and tablets: the header shows only at the very top of the page, never while scrolling. */
+(function () {
+  "use strict";
+  var bar = document.querySelector(".bar");
+  if (!bar || !window.matchMedia) return;
+  var touch = window.matchMedia("(hover: none), (pointer: coarse), (max-aspect-ratio: 1/1)");
+  var hidden = false, ticking = false;
+  function update() {
+    ticking = false;
+    var open = document.documentElement.classList.contains("menu-open") || bar.querySelector('[aria-expanded="true"]');
+    var hide = touch.matches && !open && window.pageYOffset > 60;
+    if (hide !== hidden) { hidden = hide; bar.classList.toggle("bar-off", hide); }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();
