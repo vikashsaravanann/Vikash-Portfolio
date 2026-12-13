@@ -1,0 +1,66 @@
+/* home: seven live effects (engine shared with /effects/) */
+.feel /* demo stage */
+.demo{position:relative;aspect-ratio:4/3;min-height:260px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;background:#000;cursor:crosshair}
+.feel .demo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.feel .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;pointer-events:none;font-size:12px;font-weight:650;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .5s}
+.feel .demo.used .hint{opacity:0}
+.feel /* 4 torch */
+.d-torch{cursor:none}
+.feel .torch-page{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:8%;background:radial-gradient(120% 90% at 70% 30%,#7a2016 0%,#2e0c08 55%,#110504 100%)}
+.feel .tp-k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#ffb4a1}
+.feel .tp-h{font-size:clamp(34px,6vw,58px);font-weight:820;font-stretch:85%;letter-spacing:-.03em;line-height:1;margin:8px 0 12px;color:#fff3e8}
+.feel .tp-s{color:#f6cbbd;font-size:15px;max-width:34ch}
+.feel .tp-h em{color:#ff5a36}
+.feel .torch-dark{position:absolute;inset:0;background:radial-gradient(circle var(--tr,120px) at var(--tx,50%) var(--ty,45%),rgba(0,0,0,0) 0%,rgba(0,0,0,.25) 45%,rgba(2,2,3,.985) 100%)}
+.feel /* 6 trail */
+.d-trail{background:#efe9dc;cursor:none}
+.feel .trail-name{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(46px,9vw,92px);font-weight:850;font-stretch:80%;letter-spacing:-.04em;color:#151515}
+.feel .d-trail img{position:absolute;left:0;top:0;width:38%;max-width:220px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;will-change:transform,opacity}
+.feel /* 10 liquid glass */
+.d-glass{background:#111;cursor:grab}
+.feel .glass-feed{position:absolute;inset:0;overflow:hidden}
+.feel .gf-in{display:flex;flex-direction:column;gap:10px;padding:10px;will-change:transform}
+.feel .gf{height:120px;border-radius:16px;display:flex;align-items:flex-end;padding:14px 18px;font-size:44px;font-weight:900;font-stretch:80%;letter-spacing:-.03em;color:#fff}
+.feel .gf0{background:linear-gradient(120deg,#45d9d2,#0b94de)}
+.feel .gf1{background:linear-gradient(120deg,#ff5a36,#f6c532)}
+.feel .gf2{background:linear-gradient(120deg,#43e0a0,#0b7a5c)}
+.feel .gf3{background:linear-gradient(120deg,#ffa22e,#ef476f)}
+.feel .gf4{background:linear-gradient(120deg,#a17ed7,#5b9bff)}
+.feel .glass-bar{position:absolute;left:50%;top:18%;transform:translate(-50%,0);display:flex;gap:4px;padding:6px;border-radius:999px;z-index:3;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);touch-action:none}
+.feel .glass-bar.svgok{-webkit-backdrop-filter:url(#lg) blur(1.5px) saturate(1.7);backdrop-filter:url(#lg) blur(1.5px) saturate(1.7)}
+.feel .glass-bar span{position:relative;z-index:2;font-size:14px;font-weight:700;color:#fff;padding:9px 16px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.feel .glass-pill{position:absolute;z-index:1;top:6px;bottom:6px;left:6px;width:60px;border-radius:999px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);transition:transform .55s cubic-bezier(.3,1.5,.5,1),width .4s}
+.feel .leaf,.feel .glass-pill{transition:none}
+.feel /* ours */
+.d-shatter,.feel .d-pour,.feel .d-sunset{cursor:pointer}
+.feel .d-trail img{transform:translate3d(-999px,-999px,0)}
+.feel .glass-bar span{padding:8px 11px;font-size:13px}
+.feel .gf{font-size:36px;height:100px}
+.feel .d-silk::after{content:"";position:absolute;left:5%;right:5%;top:calc(6% - 5px);height:7px;border-radius:7px;background:linear-gradient(#e6d3a8,#8a7350);box-shadow:0 3px 8px rgba(0,0,0,.5);z-index:2;pointer-events:none}
+@media(max-width:519px){.feel .glass-bar span{padding:8px 11px;font-size:13px}.feel .gf{font-size:36px;height:100px}}
+@media(prefers-reduced-motion:reduce){.feel .glass-pill{transition:none}}
+.feel{position:relative;z-index:1;background:var(--bg);padding:clamp(80px,calc(var(--v)*12),140px) var(--pad) clamp(60px,calc(var(--v)*8),100px)}
+.feel .defs{position:absolute;width:0;height:0}
+.feel-head{max-width:760px;margin:0 auto clamp(28px,4vw,48px);text-align:center}
+.feel-head>*+*{margin-top:1rem}
+.feel-head .body{margin-left:auto;margin-right:auto;max-width:52ch}
+.feel-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1320px;margin:0 auto}
+.fl{margin:0;display:flex;flex-direction:column;border:1px solid rgba(243,238,229,.14);border-radius:22px;overflow:hidden;background:#121214;transition:border-color .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.fl:hover{border-color:rgba(246,197,50,.55)}
+.fl .demo{flex:1;aspect-ratio:4/3;min-height:240px;border-radius:0}
+.fl figcaption{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;padding:16px 18px 18px;border-top:1px solid rgba(243,238,229,.1)}
+.fl-n{grid-row:1/3;font-size:.62rem;font-weight:800;letter-spacing:.16em;color:var(--acc)}
+.fl figcaption b{font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:800;font-stretch:90%;letter-spacing:-.01em}
+.fl-t{grid-column:2;font-size:.86rem;line-height:1.45;color:var(--mute)}
+.fl figcaption a{grid-column:2;margin-top:6px;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);text-decoration:none}
+.fl figcaption a:hover,.fl figcaption a:focus-visible{text-decoration:underline}
+.feel-all{margin-top:clamp(28px,4vw,44px);text-align:center}
+@media (min-width:640px){.feel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-g{grid-column:1/-1}.fl-g .demo{aspect-ratio:16/7}}
+@media (min-width:1024px){
+  .feel-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+  .fl-a{grid-column:span 7}.fl-b{grid-column:span 5}
+  .fl-c,.fl-d,.fl-e{grid-column:span 4}
+  .fl-f{grid-column:span 7}.fl-g{grid-column:span 5}.fl-g .demo{aspect-ratio:4/3}
+  .fl-a .demo,.fl-b .demo,.fl-f .demo,.fl-g .demo{aspect-ratio:auto;min-height:clamp(320px,30vw,440px)}
+}
+@media (hover:none),(pointer:coarse){.feel .demo{touch-action:pan-y}.feel .glass-bar{touch-action:pan-y}}

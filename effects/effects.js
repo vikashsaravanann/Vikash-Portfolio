@@ -31,7 +31,7 @@
     });
   }
   $$(".prompt").forEach(function (p) { ORIG[p.id] = p.textContent; fill(p); });
-  brandIn.addEventListener("input", function () { $$(".prompt").forEach(fill); });
+  if (brandIn) brandIn.addEventListener("input", function () { $$(".prompt").forEach(fill); });
   function progress() {
     var n = Object.keys(done).length;
     $("#count").textContent = n + " of 10 copied";

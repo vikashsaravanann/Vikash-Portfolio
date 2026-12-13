@@ -9,6 +9,7 @@ const files = [
   "index.html",
   "404.html",
   "css/site.css",
+  "css/fx.css",
   "js/site.js",
   "sw.js",
   "manifest.json",

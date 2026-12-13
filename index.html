@@ -23,6 +23,7 @@
 <link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/img/me.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/fx.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vikash Saravanan","url":"https://vikash.logicintelligencetechnologies.in/","image":"https://vikash.logicintelligencetechnologies.in/assets/img/me.webp","jobTitle":"Founder & CEO, Logic Intelligence Technologies; Chief Technology Officer, Coimbatore Startup Community","worksFor":[{"@type":"Organization","name":"Logic Intelligence Technologies","url":"https://www.logicintelligencetechnologies.in"},{"@type":"Organization","name":"Coimbatore Startup Community","url":"https://csc.logicintelligencetechnologies.in"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Rathinam Technical Campus"},"address":{"@type":"PostalAddress","addressLocality":"Coimbatore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"email":"mailto:vikash@logicintelligencetechnologies.in","sameAs":["https://www.linkedin.com/in/vikash-saravanan-j7528/","https://www.instagram.com/vikash.saravanann/"]}</script>
 </head>
@@ -348,6 +349,50 @@
   </div>
 </section>
 
+<!-- ================= FEEL IT ================= -->
+<section class="feel" id="feel" aria-label="Interactive effects">
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+  <div class="feel-head">
+    <p class="label" data-in>Touch the work</p>
+    <h2 data-split data-in>Seven effects, <em>live.</em></h2>
+    <p class="body" data-in>Hand-built with canvas, WebGL and a little physics. No libraries. Drag, move and scroll: every tile reacts on phone, tablet and desktop.</p>
+  </div>
+  <div class="feel-grid">
+    <figure class="fl fl-a" data-in><div class="demo d-ripple" data-demo="ripple"><canvas></canvas><span class="hint">Drag across the water</span></div><figcaption><span class="fl-n">01</span><b>Pond ripple</b><span class="fl-t">Logic Voice listens. Drag through the water and watch it answer.</span><a href="/effects/#e2">How it is built →</a></figcaption></figure>
+    <figure class="fl fl-b" data-in><div class="demo d-torch" data-demo="torch">
+    <div class="torch-page">
+      <p class="tp-k">Live call · Agent 07</p>
+      <p class="tp-h">Find the <em>clone</em></p>
+      <p class="tp-s">One of these voices is synthetic. Shine the light and listen closely.</p>
+    </div>
+    <div class="torch-dark"></div>
+    <span class="hint">Move to look around</span>
+  </div><figcaption><span class="fl-n">02</span><b>Flashlight mode</b><span class="fl-t">VoiceShield hunts for the clone. Your pointer is the only light.</span><a href="/effects/#e4">How it is built →</a></figcaption></figure>
+    <figure class="fl fl-c" data-in><div class="demo d-silk" data-demo="silk"><canvas></canvas><span class="hint">Grab the silk and pull</span></div><figcaption><span class="fl-n">03</span><b>Silk page</b><span class="fl-t">A page that behaves like fabric. Grab it, pull it, let it settle.</span><a href="/effects/#e3">How it is built →</a></figcaption></figure>
+    <figure class="fl fl-d" data-in><div class="demo d-pour" data-demo="pour"><canvas></canvas><span class="hint">Scroll the page to pour</span></div><figcaption><span class="fl-n">04</span><b>Pour scroll</b><span class="fl-t">Every scroll pours a little more. Shipping, one sprint at a time.</span><a href="/effects/#e5">How it is built →</a></figcaption></figure>
+    <figure class="fl fl-e" data-in><div class="demo d-sunset" data-demo="sunset"><canvas></canvas><span class="hint">Scroll the page to set the sun</span></div><figcaption><span class="fl-n">05</span><b>Sunset scroll</b><span class="fl-t">Scroll and the sun sets over Coimbatore. Good night from Kovai.</span><a href="/effects/#e7">How it is built →</a></figcaption></figure>
+    <figure class="fl fl-f" data-in><div class="demo d-trail" data-demo="trail">
+    <p class="trail-name">Vikash</p>
+    <img src="/assets/img/trail/t01.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t02.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t03.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t04.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t05.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t06.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t07.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t08.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t09.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t10.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t11.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t12.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t13.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="/assets/img/trail/t14.webp" alt="" loading="lazy" decoding="async" draggable="false">
+    <span class="hint">Move or drag here</span>
+  </div><figcaption><span class="fl-n">06</span><b>Photo trail</b><span class="fl-t">Moments from the road follow your pointer, then fade away.</span><a href="/effects/#e6">How it is built →</a></figcaption></figure>
+    <figure class="fl fl-g" data-in><div class="demo d-glass" data-demo="glass">
+    <div class="glass-feed"><div class="gf-in">
+      <div class="gf gf0"><b>Voice</b></div><div class="gf gf1"><b>Shield</b></div><div class="gf gf2"><b>Care</b></div><div class="gf gf3"><b>Circle</b></div><div class="gf gf4"><b>Agents</b></div><div class="gf gf0"><b>Code</b></div><div class="gf gf1"><b>Ship</b></div><div class="gf gf2"><b>Scale</b></div><div class="gf gf3"><b>Voice</b></div><div class="gf gf4"><b>Shield</b></div>
+    </div></div>
+    <div class="glass-bar"><span>Home</span><span>Work</span><span>Contact</span><i class="glass-pill"></i></div>
+    <span class="hint">Drag the glass bar</span>
+  </div><figcaption><span class="fl-n">07</span><b>Liquid glass</b><span class="fl-t">A glass tab bar that bends what sits beneath it. Drag it around.</span><a href="/effects/#e10">How it is built →</a></figcaption></figure>
+  </div>
+  <p class="feel-all" data-in><a class="res-btn" href="/effects/">See all 10 effects with copy-ready prompts <span aria-hidden="true">→</span></a></p>
+</section>
+
 <!-- ================= TOOLS ================= -->
 <section class="band band-tools" aria-label="Tools I use every day">
   <p class="label">The tools I build with</p>
@@ -483,5 +528,6 @@
 </div>
 
 <script src="/js/site.js" defer></script>
+<script src="/effects/effects.js" defer></script>
 </body>
 </html>
